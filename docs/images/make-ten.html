@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>열 만들기</title>
+<style>body{margin:0;font-family:sans-serif;background:#f5f1e6;text-align:center;color:#1e1c18}h1{margin:16px 0 4px}p{margin:6px;font-size:16px}
+#b{display:grid;grid-template-columns:repeat(5,56px);gap:4px;justify-content:center;margin:10px}
+#b div{height:56px;border-radius:8px;background:#e6e0d0;font:bold 26px/56px sans-serif}
+button{font-size:20px;padding:10px 22px;margin:4px;border:0;border-radius:8px;background:#1e2a44;color:#fff}</style></head><body>
+<h1>열 만들기</h1><p>붙어 있는 두 수의 합이 10이면 사라집니다</p><p id="s"></p><div id="b"></div>
+<button onclick="move(-1)">◀</button><button onclick="drop()">▼</button><button onclick="move(1)">▶</button><button onclick="start()">다시</button>
+<script>
+const W=5,H=8;let g,x,y,n,nx,score,over,timer;const rnd=()=>1+Math.floor(Math.random()*9);
+function start(){g=[...Array(H)].map(()=>Array(W).fill(0));score=0;over=false;nx=rnd();spawn();clearInterval(timer);timer=setInterval(tick,800)}
+function spawn(){n=nx;nx=rnd();x=2;y=0;if(g[0][2])over=true;draw()}
+function move(d){if(!over&&x+d>=0&&x+d<W&&!g[y][x+d]){x+=d;draw()}}
+function tick(){if(over)return;if(y+1<H&&!g[y+1][x]){y++;draw()}else{g[y][x]=n;resolve();spawn()}}
+function drop(){while(!over&&y+1<H&&!g[y+1][x])y++;tick()}
+function resolve(){let chain=1;for(;;){const hit=new Set();
+for(let r=0;r<H;r++)for(let c=0;c<W;c++){const v=g[r][c];if(!v)continue;
+if(c+1<W&&v+g[r][c+1]===10){hit.add(r*W+c);hit.add(r*W+c+1)}
+if(r+1<H&&v+g[r+1][c]===10){hit.add(r*W+c);hit.add((r+1)*W+c)}}
+if(!hit.size)return;hit.forEach(i=>g[Math.floor(i/W)][i%W]=0);score+=hit.size*10*chain++;
+for(let c=0;c<W;c++){const col=g.map(r=>r[c]).filter(Boolean);for(let r=0;r<H;r++)g[r][c]=r<H-col.length?0:col[r-(H-col.length)]}}}
+const hue=v=>`hsl(${v*37},60%,78%)`;
+function draw(){document.getElementById('s').textContent=(over?'끝! ':'')+`점수 ${score} · 다음 ${nx}`;
+document.getElementById('b').innerHTML=g.flatMap((r,j)=>r.map((v,i)=>{const t=!over&&i===x&&j===y?n:v;return `<div${t?` style="background:${hue(t)}"`:''}>${t||''}</div>`})).join('')}
+onkeydown=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key==='ArrowDown'){e.preventDefault();drop()}};start();
+</script></body></html>

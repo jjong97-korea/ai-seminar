@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>클로드 코드 ③ 게임 만들기 — AI 시대, 사람의 길</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/style.css"></head>
+<body><header><a href="../index.html">AI 시대, 사람의 길</a></header><div class="layout"><aside><a class="sec" href="../index.html">목차</a><a class="sec" href="../series/index.html">Series</a><a class="link" href="../series/01-ai-for-everyone.html">AI, 이제 누구나 만드는 시대</a><a class="link" href="../series/02-asking-well.html">잘 묻는 사람이 잘 씁니다</a><a class="link" href="../series/03-agents-that-work.html">대답하는 AI에서 일하는 AI로</a><a class="link" href="../series/04-what-remains-human.html">더 강력해진 AI, 더 중요해진 사람</a><a class="sec" href="../slides/index.html">Slides</a><a class="link" href="../slides/day1.html">Day 1. AI, 어디까지 왔나</a><a class="link" href="../slides/day2.html">Day 2. 제미나이로 시작하는 AI 활용</a><a class="link" href="../slides/day3.html">Day 3. 클로드 코드로 만들기</a><a class="link" href="../slides/day4.html">Day 4. 더 강력해진 AI, 더 중요해진 사람</a><a class="link" href="../slides/talk-adult.html">AI 시대, 사람은 무엇으로 사는가</a><a class="link" href="../slides/talk-kids.html">AI 친구와 특별한 나</a><a class="sec" href="../practice/index.html">Practice</a><a class="link" href="../practice/01-setup.html">시작하기: 계정과 설치</a><a class="link" href="../practice/02-gemini.html">제미나이: 프롬프트와 멀티모달</a><a class="link" href="../practice/03-github-pages.html">웹페이지 만들어 GitHub에 공개하기</a><a class="link" href="../practice/04-claude-webapp.html">클로드 코드 ① 회계 처리 웹앱</a><a class="link" href="../practice/05-claude-telegram-bot.html">클로드 코드 ② 텔레그램 봇</a><a class="link active" href="../practice/06-claude-game.html">클로드 코드 ③ 게임 만들기</a><a class="link" href="../practice/07-skill-hook-agent-rag.html">스킬 · 훅 · 에이전트 · 미니 RAG</a><a class="link" href="../practice/08-llm-wiki.html">LLM 위키 만들기</a></aside><main>
+<h1>클로드 코드 ③ 게임 만들기</h1><p class="lead">Day 3 · 20분</p>
+<h2>1. 규칙부터 정하기</h2>
+<p>남의 게임을 따라 하기보다 <strong>나만의 규칙</strong>을 하나 정합니다. 예시는 떨어지는 숫자 블록으로 10을 만드는 '열 만들기'입니다.</p>
+<pre><code>'열 만들기' 게임을 index.html 하나로 만들어 줘.
+- 5칸 x 8줄 판에 1~9 숫자 블록이 하나씩 떨어진다
+- 방향키(휴대폰은 버튼)로 좌우 이동, 아래 키로 빨리 내리기
+- 가로나 세로로 붙은 두 칸의 합이 10이면 사라지고 점수를 얻는다
+- 맨 윗줄까지 차면 끝, 다시 하기 버튼
+</code></pre>
+<h2>2. 내 맛대로 바꾸기</h2>
+<pre><code>다음 숫자를 미리 보여 주고, 점수가 오를수록 조금씩 빨라지게 해 줘.
+연달아 사라지면 점수를 두 배로 해 줘.
+</code></pre>
+<h2>완성 예시</h2>
+<p><img alt="열 만들기 게임 화면" src="../images/make-ten.png" /></p>
+<p><a href="../images/make-ten.html">직접 해 보기</a></p>
+<div class="next"><a href="05-claude-telegram-bot.html">← 클로드 코드 ② 텔레그램 봇</a><a href="07-skill-hook-agent-rag.html">스킬 · 훅 · 에이전트 · 미니 RAG →</a></div>
+</main></div></body></html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>클로드 코드 ② 텔레그램 봇 — AI 시대, 사람의 길</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/style.css"></head>
+<body><header><a href="../index.html">AI 시대, 사람의 길</a></header><div class="layout"><aside><a class="sec" href="../index.html">목차</a><a class="sec" href="../series/index.html">Series</a><a class="link" href="../series/01-ai-for-everyone.html">AI, 이제 누구나 만드는 시대</a><a class="link" href="../series/02-asking-well.html">잘 묻는 사람이 잘 씁니다</a><a class="link" href="../series/03-agents-that-work.html">대답하는 AI에서 일하는 AI로</a><a class="link" href="../series/04-what-remains-human.html">더 강력해진 AI, 더 중요해진 사람</a><a class="sec" href="../slides/index.html">Slides</a><a class="link" href="../slides/day1.html">Day 1. AI, 어디까지 왔나</a><a class="link" href="../slides/day2.html">Day 2. 제미나이로 시작하는 AI 활용</a><a class="link" href="../slides/day3.html">Day 3. 클로드 코드로 만들기</a><a class="link" href="../slides/day4.html">Day 4. 더 강력해진 AI, 더 중요해진 사람</a><a class="link" href="../slides/talk-adult.html">AI 시대, 사람은 무엇으로 사는가</a><a class="link" href="../slides/talk-kids.html">AI 친구와 특별한 나</a><a class="sec" href="../practice/index.html">Practice</a><a class="link" href="../practice/01-setup.html">시작하기: 계정과 설치</a><a class="link" href="../practice/02-gemini.html">제미나이: 프롬프트와 멀티모달</a><a class="link" href="../practice/03-github-pages.html">웹페이지 만들어 GitHub에 공개하기</a><a class="link" href="../practice/04-claude-webapp.html">클로드 코드 ① 회계 처리 웹앱</a><a class="link active" href="../practice/05-claude-telegram-bot.html">클로드 코드 ② 텔레그램 봇</a><a class="link" href="../practice/06-claude-game.html">클로드 코드 ③ 게임 만들기</a><a class="link" href="../practice/07-skill-hook-agent-rag.html">스킬 · 훅 · 에이전트 · 미니 RAG</a><a class="link" href="../practice/08-llm-wiki.html">LLM 위키 만들기</a></aside><main>
+<h1>클로드 코드 ② 텔레그램 봇</h1><p class="lead">Day 3 · 30분</p>
+<h2>1. 봇 계정 만들기</h2>
+<ol>
+<li>텔레그램에서 <code>@BotFather</code>를 찾아 <code>/newbot</code></li>
+<li>이름과 아이디(끝이 <code>bot</code>)를 정하고 토큰 받기</li>
+</ol>
+<p><strong>토큰은 비밀번호입니다.</strong> 대화창이나 코드, GitHub에 붙이지 않습니다.</p>
+<h2>2. 봇 만들기</h2>
+<pre><code class="language-bash">mkdir my-bot &amp;&amp; cd my-bot
+claude
+</code></pre>
+<pre><code>파이썬으로 모임 도우미 텔레그램 봇을 만들어 줘.
+- 토큰은 .env 파일에서 읽고, .env는 git에 올리지 않기
+- /ask 질문: notes 폴더의 문서만 근거로 답하고 파일 이름을 밝히기
+- /note 내용: 내 메모를 날짜와 함께 저장하고, 저장 전에 [확인]/[취소] 버튼 보여 주기
+- 허용한 대화방 번호에서만 동작하기 (목록이 비어 있으면 아무에게도 답하지 않기)
+- 근거에 없으면 &quot;자료에 없습니다&quot;라고 답하기
+.env에 토큰을 넣는 방법을 알려 준 뒤, 테스트까지 해 줘.
+</code></pre>
+<h2>3. 써 보기</h2>
+<p><code>.env</code>에 토큰을 직접 넣고 실행한 다음, 내 봇에게 <code>/ask</code>와 <code>/note</code>를 보내 봅니다. 컴퓨터를 끄면 봇도 멈춥니다.</p>
+<h2>이런 봇이 됩니다</h2>
+<p><img alt="텔레그램 봇 대화 예시: 질문에 근거와 함께 답하고, 기록은 확인 버튼을 거쳐 반영" src="../images/telegram-bot.png" /></p>
+<p>실제로 운영해 본 모임 봇의 기능을 <strong>예시 데이터로 다시 그린 화면</strong>입니다.</p>
+<table>
+<thead>
+<tr>
+<th>하는 일</th>
+<th>방식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>질문에 답하기</td>
+<td>모아 둔 문서와 대화를 근거로, 출처를 함께</td>
+</tr>
+<tr>
+<td>기록하기</td>
+<td>말로 요청하면 미리보기, [확인]을 눌러야 반영</td>
+</tr>
+<tr>
+<td>개인정보 보호</td>
+<td>전화번호는 가리고, 개인별 내역은 권한자에게만</td>
+</tr>
+</tbody>
+</table>
+<div class="next"><a href="04-claude-webapp.html">← 클로드 코드 ① 회계 처리 웹앱</a><a href="06-claude-game.html">클로드 코드 ③ 게임 만들기 →</a></div>
+</main></div></body></html>

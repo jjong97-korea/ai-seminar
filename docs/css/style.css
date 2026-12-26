@@ -19,3 +19,4 @@ table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{bo
 .cards a:hover{border-color:var(--accent)}.cards b{display:block}.cards span{display:block;font-size:14px;color:var(--soft)}
 .next{border-top:1px solid var(--border);padding-top:16px;display:flex;justify-content:space-between;gap:16px;margin-top:40px}
 @media(max-width:800px){.layout{grid-template-columns:1fr;padding:20px}aside{order:2;border-top:1px solid var(--border)}}
+main img{display:block;max-width:min(100%,420px);border:1px solid #ddd6c4;border-radius:8px}
